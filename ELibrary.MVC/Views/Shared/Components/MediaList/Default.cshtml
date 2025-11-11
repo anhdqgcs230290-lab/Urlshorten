@@ -1,0 +1,15 @@
+﻿@* @model IEnumerable<ELibrary.MVC.Data.Entities.Medium> *@
+@model ELibrary.MVC.ViewModels.MediumVM[]
+
+    <div class="row">
+    @if(Model != null && Model.Length > 0)
+    {
+        foreach(var medium in Model)
+        {
+            <div class="col-md-3" style="text-align: center;">
+                <img src="@medium.FileName" style="width: 100%;" />
+                <div>@medium.Name</div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ELibrary.MVC</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ELibrary.MVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light">
+            <div class="container-fluid">   
+                <a class="navbar-brand fw-bold fs-3" asp-area="" asp-controller="Urls" asp-action="create">URL Shortener</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                @* <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li> 
+                         <li class="nav-item">
+                            <a class="nav-link text-dark" href="~/Categories/Create">Category</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="~/Authors/Create">Author</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="~/Books/Create">Book</a>
+                        </li> 
+                         <li class="nav-item">
+                            <a class="nav-link text-dark" href="~/Urls/Create">Url</a>
+                        </li>
+                    </ul>
+                </div> *@
+            </div>
+        </nav>
+    </header>
+    <div class="container ">
+        <main role="main" class="pb-3 align-items-center">
+            @RenderBody()
+        </main>
+    </div>
+
+    <div class="modal fade" id="divModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Tiêu đề Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div id="divModalBody" class="modal-body">
+                    <div>Nội dung chính của Modal</div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="buttonModal" hidden type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#divModal">
+        Open Modal
+    </button>
+
+    <footer class="footer text-muted text-start">
+        <div class="container">
+            &copy; 2025 - UrlShortener.MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function openModal(title, bodyHTML) {
+            let modalLabel = document.getElementById("modalLabel");
+            if(modalLabel) {
+                modalLabel.innerText = title;
+            }
+
+            let divModalBody = document.getElementById("divModalBody");
+            if(divModalBody) {
+                divModalBody.innerHTML = bodyHTML;
+            }
+            let buttonModal = document.getElementById("buttonModal");
+            console.log(buttonModal)
+
+            // if(buttonModal != null && buttonModal != undefined) {
+            //     buttonModal.click();
+            // }
+            if(buttonModal) {
+                buttonModal.click();
+            }
+        }
+        function closeModal(){
+            let buttonModal = document.getElementById("buttonModal");
+                    if(buttonModal) {
+                        buttonModal.click();
+                    }
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿@model ELibrary.MVC.ViewModels.Identities.RegisterConfirmationVM
+@{
+    ViewData["Title"] = "ResendEmailConfirmation ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Register Confirmation</h1>
+
+@{
+    if (@Model.DisplayConfirmAccountLink)
+    {
+        <p>
+            You have just created an account with your email: @Model.Email
+        </p>
+        <p>
+            Click Confirm button to confirm your registration 
+        </p>
+
+        <div class="col-md-12">
+            <form id="registerForm" asp-action="RegisterConfirmation" method="post">
+                                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <input asp-for="ReturnUrl" type="hidden" />
+                <input asp-for="Email" type="hidden" />
+                <input asp-for="Code" type="hidden" />
+                <input asp-for="UserId" type="hidden" />
+                
+                <button type="submit" class="w-100 btn btn-lg btn-primary">Confirm</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <p>
+            Please check your email to confirm your account.
+        </p>
+    }
+}
+

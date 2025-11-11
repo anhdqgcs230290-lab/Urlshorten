@@ -1,0 +1,68 @@
+﻿@* @model IEnumerable<ELibrary.MVC.Data.Entities.Book> *@
+@model IEnumerable<ELibrary.MVC.ViewModels.BookVM>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th width="5%">
+                @Html.DisplayNameFor(model => model.Position)
+            </th>
+            <th width="15%">
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th width="15%">
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th width="10%">
+                @Html.DisplayNameFor(model => model.DateOfPublish)
+            </th>
+            <th width="10%">
+                @Html.DisplayNameFor(model => model.Edition)
+            </th>
+            <th width="10%">
+                @Html.DisplayNameFor(model => model.Author)
+            </th>
+            <th width="10%">
+                @Html.DisplayNameFor(model => model.Category)
+            </th>
+            <th width="25%"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Position)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @* @Html.DisplayFor(modelItem => item.Summary) *@
+                    <img src="@Url.Content(item.Image)" style="width: 50px" />
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateOfPublish)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Edition)
+                </td>
+                <td>
+                    @* @Html.DisplayFor(modelItem => item.Author.FullName) *@
+                    @Html.DisplayFor(modelItem => item.Author)
+                </td>
+                <td>
+                    @* @Html.DisplayFor(modelItem => item.Category.Name) *@
+                    @Html.DisplayFor(modelItem => item.Category)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    @* <a asp-action="Delete" asp-route-id="@item.Id">Delete</a> *@
+                    <button type="button" class="btn btn-danger" onclick="openModalDeleteBook(@item.Id);">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

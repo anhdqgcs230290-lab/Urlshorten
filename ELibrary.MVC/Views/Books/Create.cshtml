@@ -1,0 +1,187 @@
+﻿@* @model ELibrary.MVC.Data.Entities.Book *@
+@model ELibrary.MVC.ViewModels.BookVM
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    bool isCreate = Model == null || Model.Id == 0;
+    string actionString = isCreate ? "Create" : "Edit";
+    string buttonName = isCreate ? "Create" : "Update";
+}
+
+<h1>Create</h1>
+
+<hr />
+<div class="row">
+    <div class="col-sm-12 col-md-4 col-lg-3">
+        <h4>Book</h4>
+
+        <form asp-action="@actionString" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @if (!isCreate)
+            {
+                <input asp-for="Id" type="hidden" />
+            }
+            <div class="form-group">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Summary" class="control-label"></label>
+                <textarea asp-for="Summary" rows="7" class="form-control"></textarea>
+                <span asp-validation-for="Summary" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ImageFile" class="control-label"></label>
+                <input asp-for="ImageFile" type="file" class="form-control" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DateOfPublish" class="control-label"></label>
+                <input asp-for="DateOfPublish" type="date" class="form-control" />
+                <span asp-validation-for="DateOfPublish" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Edition" class="control-label"></label>
+                <input asp-for="Edition" class="form-control" />
+                <span asp-validation-for="Edition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AuthorId" class="control-label">Author</label>
+                <select asp-for="AuthorId" class="form-control" asp-items="ViewBag.AuthorId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="CategoryId" class="control-label">Category</label>
+                <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+            </div>
+            <div class="form-group" style="text-align: center;">
+                <input type="submit" value="@buttonName" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+    <div class="col-sm-12 col-md-8 col-lg-9">
+        <h4>Book List</h4>
+        <div id="divBookList">
+            @await Component.InvokeAsync("BookList")
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+
+        // function openModal(title, bodyHTML) {
+        //     let modalLabel = document.getElementById("modalLabel");
+        //     if(modalLabel) {
+        //         modalLabel.innerText = title;
+        //     }
+
+        //     let divModalBody = document.getElementById("divModalBody");
+        //     if(divModalBody) {
+        //         divModalBody.innerHTML = bodyHTML;
+        //     }
+        //     let buttonModal = document.getElementById("buttonModal");
+        //     console.log(buttonModal)
+
+        //     // if(buttonModal != null && buttonModal != undefined) {
+        //     //     buttonModal.click();
+        //     // }
+        //     if(buttonModal) {
+        //         buttonModal.click();
+        //     }
+        // }
+
+        function openModalDeleteBook(idBook) {
+            $.ajax({
+                url: "/Books/Delete", // Đường dẫn đến API hoặc file server
+                type: "GET", // Hoặc "POST", "PUT", "DELETE"
+                // dataType: "json", // Kiểu dữ liệu server trả về: json, html, text, xml, script
+                data: { // Object dữ liệu gửi lên server ở dạng [key: value]
+                    id: idBook,
+                    // parameter12: "value2"
+                },
+                // contentType: "application/x-www-form-urlencoded; charset=UTF-8",
+                beforeSend: function () {
+                    // Hàm gọi trước khi gửi request: thường hiện trạng thái Loading
+                    console.log("Đang gửi yêu cầu...");
+                },
+                success: function (response) {
+                    // Hàm gọi khi request thành công: Thường cập nhật lại dữ liệu hiển thị
+                    // console.log("Kết quả:", response);
+                    openModal("Xóa Book", response);
+                },
+                error: function (xhr, status, error) {
+                    // Khi có lỗi xảy ra: thường hiển thị lỗi trên modal hoặc thông báo lỗi
+                    console.error("Lỗi:", error);
+                    console.log("Chi tiết:", xhr.responseText);
+                },
+                complete: function () {
+                    // Dù thành công hay thất bại đều chạy: Thường dùng để đóng trạng thái Loading, đóng Modal đang mở
+                    console.log("Hoàn tất AJAX request");
+                },
+                timeout: 10000 // Giới hạn thời gian (ms)
+            });
+        }
+
+        function deleteBook(idBook) {
+            let inputToken = document.querySelector("input[name='__RequestVerificationToken']");
+            let token = inputToken?.value;
+            $.ajax({
+                url: "/Books/Delete", // Đường dẫn đến API hoặc file server
+                type: "POST",
+                data: {
+                    id: idBook,
+                    __RequestVerificationToken: token,
+                },
+                beforeSend: function () {
+                    // Hàm gọi trước khi gửi request: thường hiện trạng thái Loading
+                    console.log("Đang gửi yêu cầu...");
+                },
+                success: function (response) {
+                    // console.log("Kết quả:", response);
+                    //=== Step 1: Đóng Modal ===//
+                    closeModal();
+                    //=== Step 2: Reload BookList ===//
+                    reloadBookList();
+                },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi:", error);
+                    console.log("Chi tiết:", xhr.responseText);
+                },
+                complete: function () {
+                    console.log("Hoàn tất AJAX request");
+                },
+                timeout: 10000
+            });
+        }
+        // openModal("Xóa Author", "Nội xung Xóa Modal");
+        function reloadBookList(){
+            $.ajax({
+                url: "/Books/Reload",
+                type: "GET",
+                beforeSend: function () {
+                    // Hàm gọi trước khi gửi request: thường hiện trạng thái Loading
+                    console.log("Đang gửi yêu cầu...");
+                },
+                success: function (response) {
+                    let divBookList = document.getElementById("divBookList");
+                    if(divBookList){
+                        divBookList.innerHTML = response;
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Lỗi:", error);
+                    console.log("Chi tiết:", xhr.responseText);
+                },
+                complete: function () {
+                    console.log("Hoàn tất AJAX request");
+                },
+                timeout: 10000
+            });
+        }
+    </script>
+}

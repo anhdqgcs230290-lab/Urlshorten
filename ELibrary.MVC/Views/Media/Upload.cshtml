@@ -1,0 +1,38 @@
+﻿@model ELibrary.MVC.ViewModels.MediaUploadVM
+@{
+    ViewData["Title"] = "Upload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Upload</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        <form asp-action="Upload" asp-controller="Media" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="MediaFile" class="form-label">Chọn file media:</label>
+                <input asp-for="MediaFile" class="form-control" type="file" accept="image/*,video/*,audio/*" />
+                <span asp-validation-for="MediaFile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Mô tả:</label>
+                <textarea asp-for="Description" rows="7" class="form-control"></textarea>
+            </div>
+
+            <div class="row" style="text-align: center;">
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-9">
+        @await Component.InvokeAsync("MediaList")
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
